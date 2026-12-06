@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#171311">
+  <meta name="description" content="An experimental WebGL lens portfolio gallery.">
+  <title>Aurexis — Lens Gallery</title>
+</head>
+<body>
+  <main class="experience" id="experience">
+    <div class="ambient" aria-hidden="true"></div>
+    <canvas id="webgl" aria-label="Interactive 3D portfolio gallery"></canvas>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Aurexis home">Aurexis<span>®</span></a>
+      <nav aria-label="Main navigation">
+        <a class="active" href="#portfolio">Portfolio</a>
+        <a href="#about">About</a>
+        <a href="mailto:hello@aurexis.studio">Contacts</a>
+      </nav>
+    </header>
+
+    <section class="gallery-ui" id="portfolio">
+      <div class="controls">
+        <div class="filters" aria-label="Project category">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="motion">Motion</button>
+          <button class="filter" data-filter="web">Web</button>
+          <button class="filter" data-filter="identity">Identity</button>
+        </div>
+        <div class="view-controls">
+          <button class="view-button active" id="stripView" aria-label="Strip view" title="Strip view">
+            <svg viewBox="0 0 24 18"><rect x="1" y="5" width="6" height="8"/><rect x="9" y="2" width="6" height="14"/><rect x="17" y="5" width="6" height="8"/></svg>
+          </button>
+          <button class="view-button" id="gridView" aria-label="Grid view" title="Grid view">
+            <svg viewBox="0 0 24 18"><rect x="1" y="1" width="10" height="7"/><rect x="13" y="1" width="10" height="7"/><rect x="1" y="10" width="10" height="7"/><rect x="13" y="10" width="10" height="7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="frame" aria-hidden="true">
+        <i class="corner tl"></i><i class="corner tr"></i>
+        <i class="corner bl"></i><i class="corner br"></i>
+      </div>
+
+      <div class="caption">
+        <p class="project-title" id="projectTitle">Yantos: Interesting Facts</p>
+        <p class="project-type" id="projectType">Video Creatives</p>
+      </div>
+      <div class="counter"><span id="current">01</span><span class="counter-line"></span><span id="total">06</span></div>
+    </section>
+
+    <footer class="bottom">
+      <span>Selected works · 2026</span>
+      <span class="hint"><span class="desktop-hint">Drag or scroll to explore</span><span class="mobile-hint">Swipe to explore</span></span>
+      <span>WebGL / Three.js</span>
+    </footer>
+    <div class="veil" aria-hidden="true"></div>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
