@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap');
+
+:root { color-scheme: dark; --ink:#f3f0eb; --muted:rgba(243,240,235,.58); --line:rgba(243,240,235,.24); }
+* { box-sizing:border-box; }
+html,body { margin:0; width:100%; height:100%; overflow:hidden; background:#171311; color:var(--ink); font-family:'DM Sans',sans-serif; }
+button,a { color:inherit; font:inherit; }
+button { border:0; background:none; cursor:pointer; }
+.experience { position:relative; width:100%; height:100svh; min-height:500px; overflow:hidden; isolation:isolate; background:#171311; }
+.ambient { position:absolute; inset:-8%; background:
+ radial-gradient(ellipse at 22% 35%,rgba(179,100,53,.48),transparent 38%),
+ radial-gradient(ellipse at 75% 64%,rgba(48,72,78,.36),transparent 40%),
+ linear-gradient(125deg,#241b17,#100f0e 60%,#201915);
+ filter:blur(28px); transform:scale(1.06); z-index:-2; }
+#webgl { position:absolute; inset:0; width:100%; height:100%; display:block; z-index:-1; outline:none; }
+.topbar { position:absolute; top:0; left:0; width:100%; padding:clamp(22px,4vw,42px) clamp(22px,4.2vw,58px); display:flex; justify-content:space-between; align-items:center; z-index:4; font-size:14px; letter-spacing:-.035em; }
+.brand { text-decoration:none; font-weight:500; font-size:15px; }
+.brand span { font-size:8px; vertical-align:top; margin-left:3px; opacity:.7; }
+nav { display:flex; gap:20px; }
+nav a { text-decoration:none; color:var(--muted); transition:color .3s; }
+nav a:hover,nav a.active { color:var(--ink); }
+.gallery-ui { position:absolute; inset:0; pointer-events:none; z-index:2; }
+.controls { position:absolute; top:30%; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:clamp(22px,4vw,54px); pointer-events:auto; white-space:nowrap; }
+.filters { display:flex; gap:clamp(13px,2.4vw,30px); }
+.filter { font-size:14px; color:var(--muted); padding:4px 0; transition:color .25s; }
+.filter.active,.filter:hover { color:var(--ink); }
+.view-controls { display:flex; gap:13px; align-items:center; }
+.view-button { width:23px; height:20px; padding:1px; opacity:.48; transition:opacity .25s; }
+.view-button.active,.view-button:hover { opacity:1; }
+.view-button svg { width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.2; }
+.frame { position:absolute; width:min(62vw,760px); height:min(35vw,310px); left:50%; top:50%; transform:translate(-50%,-50%); border-top:1px solid var(--line); border-bottom:1px solid var(--line); opacity:.8; }
+.corner { position:absolute; width:13px; height:13px; }
+.corner:before,.corner:after { content:""; position:absolute; background:var(--ink); opacity:.8; }
+.corner:before { width:1px; height:13px; left:6px; }
+.corner:after { height:1px; width:13px; top:6px; }
+.tl { top:-7px; left:-7px; }.tr { top:-7px; right:-7px; }.bl { bottom:-7px; left:-7px; }.br { bottom:-7px; right:-7px; }
+.caption { position:absolute; left:50%; top:calc(50% + min(19vw,170px)); transform:translateX(-50%); text-align:center; width:90%; }
+.project-title { margin:0; font-family:Manrope,sans-serif; font-size:clamp(19px,2.5vw,29px); letter-spacing:-.055em; font-weight:500; }
+.project-type { margin:7px 0 0; font-size:clamp(13px,1.6vw,17px); color:var(--muted); }
+.counter { position:absolute; right:clamp(22px,4vw,55px); bottom:clamp(30px,5vw,54px); display:flex; align-items:center; gap:10px; font-size:11px; letter-spacing:.05em; color:var(--muted); }
+.counter-line { width:25px; height:1px; background:var(--line); }
+.bottom { position:absolute; bottom:clamp(24px,4vw,42px); left:clamp(22px,4vw,55px); right:clamp(22px,4vw,55px); display:flex; justify-content:space-between; font-size:10px; letter-spacing:.04em; color:var(--muted); z-index:3; pointer-events:none; }
+.mobile-hint { display:none; }
+.veil { position:absolute; inset:0; background:#171311; opacity:0; pointer-events:none; z-index:10; }
+@media (max-width:767px) {
+ .experience { min-height:420px; }
+ .topbar { padding:24px 22px; font-size:12px; }
+ nav { gap:13px; }
+ .brand { font-size:13px; }
+ .controls { top:29%; gap:17px; }
+ .filters { gap:15px; }
+ .filter { font-size:12px; }
+ .view-controls { gap:9px; }
+ .view-button { width:19px; height:17px; }
+ .frame { width:82vw; height:36vh; max-height:270px; }
+ .caption { top:calc(50% + 18vh); }
+ .project-title { font-size:20px; }
+ .project-type { font-size:13px; }
+ .bottom { font-size:9px; bottom:22px; }
+ .desktop-hint { display:none; }.mobile-hint { display:inline; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior:auto!important; } }
